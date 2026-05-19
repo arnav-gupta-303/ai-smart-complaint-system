@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: ai-complaint-backend
+    env: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_BASE_URL
+        value: "https://openrouter.ai/api/v1" # If using openrouter for openai/gpt-oss-120b:free
+
+  - type: web
+    name: ai-complaint-frontend
+    env: static
+    plan: free
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://ai-complaint-backend.onrender.com/api
